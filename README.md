@@ -84,3 +84,6 @@ Room creation writes directly to Firestore and does not require Cloud Functions.
 4. Publish the updated `firestore.rules` file, then have the user sign out and back in.
 
 That user will see **Add room** on the Rooms page. Firestore rules prevent users who are not listed in `admins` from writing room documents.
+## GitHub Pages
+
+`firebase-config.js` must be committed and published because the browser imports it at runtime. Firebase web configuration values are public identifiers; security is enforced by Authentication and Firestore rules. Do not place service-account credentials or private server keys in this file.

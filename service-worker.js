@@ -1,4 +1,4 @@
-const CACHE_NAME = "wear-glasgow-shell-v1";
+const CACHE_NAME = "wear-glasgow-shell-v2";
 const APP_SHELL = [
   "./",
   "./index.html",

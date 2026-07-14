@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171717">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/img/WEAR%20GLASGOW%20LOGO%20WHITE.jpg">
+  <title>Wear Glasgow Studios — Book a room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css?v=20260714-1">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Wear Glasgow Studios home">
+        <img class="brand-logo" src="assets/img/WEAR%20GLASGOW%20LOGO%20WHITE.jpg" alt="Wear Glasgow">
+        <span><strong>Wear Glasgow</strong><small>STUDIO BOOKINGS</small></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="calendar"><span class="nav-icon">▦</span>Calendar</button>
+        <button class="nav-item" data-view="bookings"><span class="nav-icon">◫</span>My bookings</button>
+        <button class="nav-item" data-view="rooms"><span class="nav-icon">⌂</span>Rooms</button>
+        <button class="nav-item hidden" id="accountsNav" data-view="accounts"><span class="nav-icon">♙</span>Accounts</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <span class="help-icon">?</span>
+          <strong>Need a hand?</strong>
+          <p>Contact the studio team for booking support.</p>
+          <a href="mailto:studio@wearglasgow.example">Get in touch</a>
+        </div>
+        <button class="user-card" id="userMenuButton">
+          <span class="avatar" id="userAvatar">G</span>
+          <span><strong id="userName">Guest</strong><small id="userEmail">Sign in to book</small></span>
+          <span class="more">•••</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button mobile-only" id="menuButton" aria-label="Open menu">☰</button>
+        <div>
+          <p class="eyebrow">STUDIO SCHEDULE</p>
+          <h1 id="pageTitle">Book a room</h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="todayButton" title="Jump to today">Today</button>
+          <button class="primary-button" id="newBookingButton"><span>＋</span> New booking</button>
+        </div>
+      </header>
+
+      <section class="calendar-view" id="calendarView">
+        <div class="calendar-toolbar">
+          <div class="date-nav">
+            <button class="icon-button square" id="previousWeek" aria-label="Previous week">‹</button>
+            <button class="icon-button square" id="nextWeek" aria-label="Next week">›</button>
+            <div><strong id="dateRange">—</strong><small id="weekLabel">—</small></div>
+          </div>
+          <div class="filters">
+            <label class="select-wrap"><span>Room</span><select id="roomFilter"><option value="all">All rooms</option></select></label>
+            <div class="segmented" aria-label="Calendar view">
+              <button data-calendar-mode="day">Day</button>
+              <button class="active" data-calendar-mode="week">Week</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="room-legend" id="roomLegend"></div>
+        <div class="calendar-card">
+          <div class="calendar-scroll" id="calendarScroll">
+            <div class="calendar-grid" id="calendarGrid"></div>
+          </div>
+          <div class="calendar-loading" id="calendarLoading"><span class="spinner"></span> Loading schedule…</div>
+        </div>
+      </section>
+
+      <section class="content-view hidden" id="bookingsView">
+        <div class="approval-section hidden" id="approvalSection">
+          <div class="section-heading compact"><div><p class="eyebrow">ADMINISTRATION</p><h2>Pending approvals</h2></div></div>
+          <div class="booking-list" id="approvalList"></div>
+        </div>
+        <div class="booking-list" id="bookingList"></div>
+      </section>
+
+      <section class="content-view hidden" id="roomsView">
+        <div class="section-heading"><div><p class="eyebrow">OUR SPACES</p><h2>Find your room</h2></div><button class="primary-button hidden" id="newRoomButton">＋ Add room</button></div>
+        <div class="room-cards" id="roomCards"></div>
+      </section>
+
+      <section class="content-view hidden" id="accountsView">
+        <div class="section-heading"><div><p class="eyebrow">ADMINISTRATION</p><h2>User accounts</h2></div></div>
+        <div class="admin-card">
+          <div><h3>Create an account</h3><p>The user will sign in with the email address and temporary password you provide.</p></div>
+          <form id="createUserForm">
+            <label>Display name<input id="newUserName" maxlength="80" required placeholder="Full name"></label>
+            <label>Email<input type="email" id="newUserEmail" autocomplete="off" required placeholder="user@example.com"></label>
+            <label>Temporary password<input type="password" id="newUserPassword" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters"></label>
+            <div class="form-error hidden" id="createUserError"></div>
+            <button type="submit" class="primary-button" id="createUserButton">Create account</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+  <div class="modal-backdrop hidden" id="roomModal" role="dialog" aria-modal="true" aria-labelledby="roomModalTitle">
+    <div class="modal">
+      <button class="modal-close" data-close-room aria-label="Close">×</button>
+      <div class="modal-header"><p class="eyebrow">ADMINISTRATION</p><h2 id="roomModalTitle">Add a studio room</h2><p>Create a bookable space for the calendar.</p></div>
+      <form id="roomForm">
+        <input type="hidden" id="roomId">
+        <label>Room name<input id="roomName" maxlength="60" required placeholder="e.g. Editing Suite"></label>
+        <label>Description<textarea id="roomDescription" maxlength="240" rows="3" required placeholder="Describe the space and its best uses"></textarea></label>
+        <div class="form-row">
+          <label>Capacity<input type="number" id="roomCapacity" min="1" max="100" value="4" required></label>
+          <label>Size<input id="roomSize" maxlength="40" placeholder="e.g. 450 sq ft"></label>
+        </div>
+        <div class="form-row">
+          <label>Room colour<input type="color" id="roomColor" value="#4f83a6" required></label>
+          <label>Card background<input type="color" id="roomSoftColor" value="#e4eff5" required></label>
+        </div>
+        <div class="form-error hidden" id="roomError"></div>
+        <div class="modal-actions"><button type="button" class="danger-button hidden" id="deleteRoomButton">Delete room</button><span class="action-spacer"></span><button type="button" class="secondary-button" data-close-room>Cancel</button><button type="submit" class="primary-button" id="saveRoomButton">Create room</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="modal-backdrop hidden" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <div class="modal-header"><p class="eyebrow">RESERVATION</p><h2 id="modalTitle">Book a studio</h2><p>Choose a room and a time that works for you.</p></div>
+      <form id="bookingForm">
+        <input type="hidden" id="bookingId">
+        <label>Booking title<input id="bookingTitle" maxlength="80" required placeholder="e.g. Campaign photoshoot"></label>
+        <label>Room<select id="bookingRoom" required></select></label>
+        <div class="form-row">
+          <label>Date<input type="date" id="bookingDate" required></label>
+          <label>Guests<input type="number" id="bookingGuests" min="1" max="100" value="1" required></label>
+        </div>
+        <div class="form-row">
+          <label>Starts<input type="time" id="bookingStart" min="07:00" max="21:30" step="1800" required></label>
+          <label>Ends<input type="time" id="bookingEnd" min="07:30" max="22:00" step="1800" required></label>
+        </div>
+        <label>Notes <span class="optional">Optional</span><textarea id="bookingNotes" maxlength="500" rows="3" placeholder="Equipment, access or setup notes"></textarea></label>
+        <div class="form-error hidden" id="bookingError"></div>
+        <div class="modal-actions">
+          <button type="button" class="danger-button hidden" id="deleteBooking">Delete</button>
+          <span class="action-spacer"></span>
+          <button type="button" class="secondary-button" data-close-modal>Cancel</button>
+          <button type="submit" class="primary-button" id="saveBooking">Confirm booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal auth-modal">
+      <button class="modal-close" data-close-auth aria-label="Close">×</button>
+      <div class="modal-header"><img class="brand-logo large" src="assets/img/WEAR%20GLASGOW%20LOGO%20WHITE.jpg" alt="Wear Glasgow"><h2 id="authTitle">Welcome to Wear Glasgow</h2><p>Sign in to manage your studio bookings.</p></div>
+      <form id="authForm">
+        <label>Email<input type="email" id="authEmail" autocomplete="email" required placeholder="you@example.com"></label>
+        <label>Password<input type="password" id="authPassword" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></label>
+        <div class="form-error hidden" id="authError"></div>
+        <button type="submit" class="primary-button wide" id="authSubmit">Sign in</button>
+      </form>
+      <p class="auth-switch">Accounts are created by a studio administrator.</p>
+    </div>
+  </div>
+
+  <div class="user-popover hidden" id="userPopover">
+    <button id="signInMenu">Sign in</button>
+    <button id="signOutMenu" class="hidden">Sign out</button>
+  </div>
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script type="module" src="assets/js/app.js?v=20260714-10"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+          console.warn("Service worker registration failed", error);
+        });
+      });
+    }
+  </script></body>
+</html>

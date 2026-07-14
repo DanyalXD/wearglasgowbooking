@@ -1,0 +1,5 @@
+firebase-config.js
+.firebase/
+firebase-debug.log
+firestore-debug.log
+.firebaserc

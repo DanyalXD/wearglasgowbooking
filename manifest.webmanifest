@@ -1,0 +1,25 @@
+{
+  "name": "Wear Glasgow Studio Booking",
+  "short_name": "Wear Glasgow",
+  "description": "Book and manage rooms at Wear Glasgow Studios.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f3ef",
+  "theme_color": "#171717",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "assets/img/WEAR%20GLASGOW%20LOGO%20WHITE.jpg",
+      "sizes": "2362x2362",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/WEAR%20GLASGOW%20LOGO%20WHITE.jpg",
+      "sizes": "2362x2362",
+      "type": "image/jpeg",
+      "purpose": "maskable"
+    }
+  ]
+}
